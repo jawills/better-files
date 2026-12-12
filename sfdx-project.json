@@ -1,13 +1,13 @@
 {
   "packageDirectories": [
     {
-      "versionName": "v2.2.0",
-      "versionNumber": "2.2.0.NEXT",
-      "ancestorVersion": "2.1.0.1",
+      "versionName": "v2.3.0",
+      "versionNumber": "2.3.0.NEXT",
+      "ancestorVersion": "2.2.0.1",
       "path": "force-app",
       "default": true,
       "package": "Better Files By 1Sync",
-      "versionDescription": "Salesforce Cosmos and Lightning Blue themes for the React card and View All list, chosen in File Related List Config (Cosmos by default)"
+      "versionDescription": "New Better Files icon for the Better Files and Better Files React components in Lightning App Builder."
     }
   ],
   "name": "1sync-file",
