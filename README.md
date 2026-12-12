@@ -1,4 +1,10 @@
-# Better Files By 1Sync
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="react/public/brand/better-files-mark-on-dark.svg">
+    <img src="react/public/brand/better-files-mark-on-light.svg" width="36" height="36" align="middle" alt="">
+  </picture>
+  Better Files By 1Sync
+</h1>
 
 A better way to manage files on Salesforce record pages — compact card view, native preview, email attachments, and a full **View All** related list with search, filters, and bulk actions.
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="400" height="400" viewBox="0 0 100 100">
+  <title>Better Files icon</title>
+  <path fill="#172737" fill-rule="evenodd" d="M5 62L45 84Q50 87 55 84L95 62V68Q95 72 91 74L55 94Q50 97 45 94L9 74Q5 72 5 68Z"/>
+  <path fill="#119e82" fill-rule="evenodd" d="M5 44L45 66Q50 69 55 66L95 44V50Q95 54 91 56L55 76Q50 79 45 76L9 56Q5 54 5 50Z"/>
+  <path fill="#3fe5b3" fill-rule="evenodd" d="M8 28L45 7Q50 4 55 7L92 28Q99 32 92 37L55 58Q50 61 45 58L8 37Q1 32.5 8 28Z"/>
+  <g transform="matrix(.39 -.224 .39 .224 10 32.5)">
+    <path fill="#172737" fill-rule="evenodd" d="M10 47V13Q10 7 16 7H35Q39 7 42 10L50 18H62C78 18 87 26 87 39Q87 49 79 55L60 46C65 46 68 43 68 39C68 35 65 32 60 32H29V47Z"/>
+    <path fill="#172737" fill-rule="evenodd" d="M10 46H63C82 45 91 55 91 69C91 84 79 93 63 93H16Q10 93 10 87ZM29 61V77H61C68 77 71 74 71 69S68 61 61 61Z"/>
+  </g>
+</svg>
