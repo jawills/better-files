@@ -1,9 +1,6 @@
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="react/public/brand/better-files-logo-on-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="react/public/brand/better-files-logo-on-light.svg">
-    <img src="react/public/brand/better-files-logo-on-light.svg" width="288" alt="Better Files">
-  </picture>
+  <img src="react/public/brand/better-files-logo-on-light.svg#gh-light-mode-only" width="288" alt="Better Files">
+  <img src="react/public/brand/better-files-logo-on-dark.svg#gh-dark-mode-only" width="288" alt="Better Files">
 </h1>
 
 Better Files by 1Sync adds a compact file card, native previews, and email attachments to Salesforce record pages. The **View All** related list supports search, filters, and bulk actions.
