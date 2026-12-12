@@ -25,8 +25,8 @@ See **[docs/FEATURES.md](docs/FEATURES.md)** for full documentation: configurati
 
 ## Install
 
-- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000Tis5IAC)
-- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000Tis5IAC)
+- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UQ8LIAW)
+- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UQ8LIAW)
 
 After install:
 
