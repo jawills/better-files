@@ -20,6 +20,7 @@
     "scan": "npm run build:salesforce && node scripts/scan.mjs"
   },
   "author": "jawills",
+  "license": "MIT",
   "devDependencies": {
     "@salesforce/sfdx-lwc-jest": "^8.0.2",
     "prettier": "3.4.1",
