@@ -191,7 +191,7 @@ Because `fileRelatedList` is URL-addressable, it cannot expose App Builder desig
 | `Show_Last_Modified_Date__c` | `true` | Last Modified Date column |
 | `Show_Last_Modified_By__c` | `true` | Last Modified By column |
 | `Show_File_Size__c` | `true` | File Size column |
-| `Theme__c` | `cosmos` | Look of the Better Files React card and its View All list: Cosmos, Lightning Blue, or Better Files. Blank uses Cosmos |
+| `Theme__c` | `cosmos` | The React card and View All share one theme. Choose Cosmos, Cosmos Dark, Lightning Blue, or Better Files. Blank uses Cosmos |
 
 The Title and Actions columns are always shown.
 

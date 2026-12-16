@@ -4,6 +4,7 @@ public with sharing class FileListController {
   /** Theme__c picklist values, which are also the React app's theme ids. */
   private static final Set<String> THEMES = new Set<String>{
     'cosmos',
+    'cosmos-dark',
     'lightning-blue',
     'better-files'
   };

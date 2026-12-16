@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bf:border bf:border-brand bf:bg-brand bf:text-white bf:hover:bg-brand-hover",
+          "bf:border bf:border-brand bf:bg-brand bf:text-white bf:hover:bg-brand-hover bf:hover:text-brand-hover-text",
         outline:
           "bf:border bf:border-border bf:bg-background bf:text-primary bf:hover:bg-accent",
         link: "bf:text-primary bf:hover:underline"

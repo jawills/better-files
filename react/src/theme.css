@@ -26,6 +26,7 @@
   --color-primary: #065fcc;
   --color-brand: #066afe;
   --color-brand-hover: #065fcc;
+  --color-brand-hover-text: #fff;
   --color-icon: #1686e0;
   --color-border: #c9cdd3;
   --color-panel-border: #d6dae0;
@@ -46,7 +47,11 @@
 /* Wisty UI's Salesforce themes (styles/wisty) under FileSurface's data-theme.
    Both theme files define the same SLDS 2 variables, so one mapping serves
    both. Unlayered, it overrides the theme layer's defaults above. */
-:is([data-theme="cosmos"], [data-theme="lightning-blue"]) {
+:is(
+  [data-theme="cosmos"],
+  [data-theme="cosmos-dark"],
+  [data-theme="lightning-blue"]
+) {
   --bf-font-sans: var(--font-family-sans);
   --bf-text-sm: var(--card-description-size);
   --bf-text-sm--line-height: var(--line-height-base);
@@ -67,6 +72,7 @@
   --bf-color-primary: var(--link);
   --bf-color-brand: var(--primary);
   --bf-color-brand-hover: var(--primary-hover);
+  --bf-color-brand-hover-text: var(--button-brand-foreground-hover);
   /* SLDS's standard:file icon background. */
   --bf-color-icon: #939393;
   --bf-color-border: var(--border);
@@ -83,4 +89,11 @@
   /* Toasts stay solid with white text, as in Lightning Blue. */
   --bf-color-toast-success: var(--success);
   --bf-color-toast-error: var(--destructive);
+}
+
+[data-theme="cosmos-dark"] {
+  --bf-color-border: var(--border-strong);
+  --bf-color-success: var(--on-success);
+  /* The dark palette's destructive color is light pink for inline text. */
+  --bf-color-toast-error: var(--error-base);
 }
