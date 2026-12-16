@@ -286,7 +286,7 @@ export function RelatedList(props: RelatedListProps) {
           <div className="bf:flex bf:flex-wrap bf:items-center bf:gap-2 bf:px-4 bf:py-2.5">
             <input
               ref={searchInput}
-              className="bf:max-w-full bf:min-h-control bf:rounded-md bf:border bf:border-border bf:bg-background bf:px-2.5 bf:py-1 bf:[font:inherit] bf:text-foreground bf:w-[250px] bf:max-[601px]:min-w-[150px] bf:max-[601px]:flex-1"
+              className="bf:max-w-full bf:min-h-control bf:rounded-md bf:border bf:border-border bf:bg-background bf:px-2.5 bf:py-1 bf:[font:inherit] bf:text-foreground bf:placeholder:text-muted bf:w-[250px] bf:max-[601px]:min-w-[150px] bf:max-[601px]:flex-1"
               type="search"
               aria-label="Search files"
               placeholder="Search files…"

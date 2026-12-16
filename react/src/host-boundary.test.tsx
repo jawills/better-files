@@ -90,11 +90,12 @@ describe("Salesforce host boundary", () => {
     await act(async () =>
       view.update({
         ...initial,
-        settings: { ...defaultSettings, theme: "lightning-blue" }
+        settings: { ...defaultSettings, theme: "cosmos-dark" }
       })
     );
     expect(container.querySelector("[data-files-surface]")).toBe(surface);
-    expect(surface).toHaveAttribute("data-theme", "lightning-blue");
+    expect(surface).toHaveAttribute("data-theme", "cosmos-dark");
+    expect(surface).toHaveClass("dark", "bf:scheme-dark");
     within(container)
       .getByRole("button", { name: "Show file actions" })
       .focus();
@@ -103,6 +104,15 @@ describe("Salesforce host boundary", () => {
       name: "Upload Files"
     });
     expect(item.closest("[data-theme]")).toBe(surface);
+    await act(async () =>
+      view.update({
+        ...initial,
+        settings: { ...defaultSettings, theme: "lightning-blue" }
+      })
+    );
+    expect(surface).toHaveAttribute("data-theme", "lightning-blue");
+    expect(surface).toHaveClass("bf:scheme-light");
+    expect(surface).not.toHaveClass("dark");
     await act(async () => view.unmount());
     container.remove();
   });
@@ -153,6 +163,7 @@ describe("Salesforce host boundary", () => {
     expect(container.querySelector("[data-files-surface]")).toContainElement(
       item
     );
+    await waitFor(() => expect(item).toHaveFocus());
     await user.keyboard("{Enter}");
     expect(
       screen.getByRole("status", { name: "Main card action" })

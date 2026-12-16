@@ -69,15 +69,18 @@ media queries, dialogs, progress bars, toasts, and the local demo. `src/theme.cs
 defines the shared Tailwind theme tokens. Use utilities and these tokens when
 changing styles; do not add component CSS selectors or parallel stylesheets.
 
-`settings.theme` selects the look: [Wisty UI](https://ui.wisty.ai)'s Salesforce
-themes `cosmos` (the default, SLDS 2) and `lightning-blue` (SLDS 1's look), or
-`better-files` (the approved values above). `FileSurface` writes it to `data-theme`, and
-the mapping at the end of `src/theme.css` points the same tokens at that theme's
-variables, so components need no theme-specific classes. Dialogs, menus, and
-toasts portal inside the surface and follow it. The demo has a Theme control and
-accepts `?theme=better-files`. In Salesforce, admins choose it with **Theme** on
-**Setup → Custom Metadata Types → File Related List Config → Default**; a blank
-value uses Cosmos.
+`settings.theme` selects `cosmos` (the default, SLDS 2), `cosmos-dark`,
+`lightning-blue` (SLDS 1's look), or `better-files` (the approved values above).
+In Salesforce, admins set **Theme** under **Setup → Custom Metadata Types →
+File Related List Config → Default**. Choose **Cosmos Dark** for both the card
+and View All. A blank value uses Cosmos. The demo has a Theme control and
+accepts `?theme=cosmos-dark` or `?view=related&theme=cosmos-dark`.
+
+`FileSurface` writes the selection to `data-theme`. Cosmos Dark also applies
+[Wisty UI](https://ui.wisty.ai)'s `.dark` class and a dark native color scheme
+to that surface. The mapping in `src/theme.css` points the shared tokens at the
+selected palette. Dialogs, menus, and toasts portal inside the surface and
+follow its theme.
 
 `@1sync/wisty-themes` is a local npm dependency in `src/styles/wisty/`. It contains
 unmodified CSS from [Wisty UI at f9388e2](https://github.com/wisty-labs/wisty-ui/tree/f9388e24e3219e02fdb58b2ec2ce887269e8a4c4/registry/themes).
@@ -94,8 +97,7 @@ measure widths in JavaScript. The demo slider supplies a runtime CSS variable to
 a Tailwind max-width utility for testing different container sizes.
 
 No SLDS stylesheet or `design-system-react` dependency is bundled; the Wisty
-themes contribute CSS variables only. White surfaces
-and light native controls are intentional. Global Preflight is omitted; `FileSurface`
+themes contribute CSS variables and the color scheme. Global Preflight is omitted. `FileSurface`
 provides scoped reset utilities. Tailwind utilities are important to withstand
 Salesforce’s unlayered global rules, and `cn` merges classes using the `bf` prefix.
 Each entry point lists its Tailwind sources so demo utilities stay out of the

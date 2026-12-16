@@ -12,7 +12,12 @@ export type FileRecord = {
 export type RecordContext = { recordId: string; objectApiName: string };
 
 /** Wisty UI's Salesforce themes, or Better Files' original approved look. */
-export const fileThemes = ["cosmos", "lightning-blue", "better-files"] as const;
+export const fileThemes = [
+  "cosmos",
+  "cosmos-dark",
+  "lightning-blue",
+  "better-files"
+] as const;
 export type FileTheme = (typeof fileThemes)[number];
 
 export const defaultSettings = {

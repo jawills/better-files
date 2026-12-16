@@ -176,7 +176,11 @@ function ConnectedFiles({
       : (host.state ?? { status: "loading" });
   return (
     <FileSurface theme={settings.theme}>
-      {actionError && <p role="alert">{actionError}</p>}
+      {actionError && (
+        <p className="bf:bg-background" role="alert">
+          {actionError}
+        </p>
+      )}
       {host.view === "card" ? (
         <UploadFileCard
           context={host.context}

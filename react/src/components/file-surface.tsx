@@ -18,7 +18,8 @@ export function FileSurface({
       // Overlays portal inside the surface, so they take its theme too.
       data-theme={theme}
       className={cn(
-        "bf:font-sans bf:text-base bf:leading-normal bf:text-foreground bf:text-left bf:scheme-light",
+        "bf:font-sans bf:text-base bf:leading-normal bf:text-foreground bf:text-left",
+        theme === "cosmos-dark" ? "dark bf:scheme-dark" : "bf:scheme-light",
         // A scoped reset replaces global Preflight. :where lets element utilities override it.
         "bf:[:where(&,&_*,&_::before,&_::after)]:box-border",
         "bf:[:where(&_*,&_::before,&_::after)]:border-0 bf:[:where(&_*,&_::before,&_::after)]:border-solid bf:[:where(&_*,&_::before,&_::after)]:border-border",

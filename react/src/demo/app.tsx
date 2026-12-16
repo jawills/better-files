@@ -35,9 +35,10 @@ function CardDemo({ initialTheme }: { initialTheme: FileTheme }) {
   };
   const [mounted, setMounted] = useState(true);
   const live = useLiveFiles(scenario === "Live record");
-  // Wisty themes draw borderless cards, as Lightning does on its gray page.
+  // Match the page behind the borderless cards to Wisty's palette.
   const regionClassName = cn(
     "bf:rounded-[6px] bf:p-4",
+    settings.theme === "cosmos-dark" && "dark",
     settings.theme === "better-files" ? "bf:bg-background" : "bf:bg-(--page)"
   );
   return (
