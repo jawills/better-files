@@ -502,10 +502,7 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
       void this.refreshFileData();
     }
 
-    getRecordName({
-      recordId: nextRecordId,
-      objectAPIName: this.baseObjectName
-    })
+    getRecordName({ recordId: nextRecordId })
       .then((data) => {
         this.relatedRecordName = data;
       })

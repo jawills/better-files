@@ -5,8 +5,8 @@
   source(none);
 @import "./theme.css";
 /* Unmodified from Wisty UI; theme.css maps them onto the tokens above. */
-@import "./styles/wisty/cosmos.css" layer(theme);
-@import "./styles/wisty/lightning-blue.css" layer(theme);
+@import "@1sync/wisty-themes/cosmos.css" layer(theme);
+@import "@1sync/wisty-themes/lightning-blue.css" layer(theme);
 
 /* Entry points add their own sources; demo utilities stay out of the Salesforce bundle. */
 @source "./components";

@@ -416,7 +416,7 @@ public with sharing class FileListController {
       // Salesforce returns blank extensions but does not match them with a
       // null/empty SOQL predicate. Filter before deduplication, paging, and counting.
       for (Integer i = links.size() - 1; i >= 0; i--) {
-        if (String.isNotBlank(links[i].ContentDocument.FileExtension)) {
+        if (String.isNotBlank(links.get(i).ContentDocument.FileExtension)) {
           links.remove(i);
         }
       }
@@ -451,14 +451,27 @@ public with sharing class FileListController {
   }
 
   @AuraEnabled
-  public static Id deleteFile(String contentDocumentId) {
-    new DatabaseService().asUser().deleteRecord((Id) contentDocumentId);
+  public static Id deleteFile(Id contentDocumentId) {
+    deleteFiles(new List<Id>{ contentDocumentId });
     return contentDocumentId;
   }
 
   @AuraEnabled
   public static List<Id> deleteFiles(List<Id> contentDocumentIds) {
-    new DatabaseService().asUser().deleteRecords(contentDocumentIds);
+    if (contentDocumentIds == null) {
+      throw new AuraHandledException('File IDs are required.');
+    }
+    List<ContentDocument> documents = new List<ContentDocument>();
+    for (Id documentId : contentDocumentIds) {
+      if (
+        documentId == null ||
+        documentId.getSObjectType() != ContentDocument.SObjectType
+      ) {
+        throw new AuraHandledException('Only files can be deleted.');
+      }
+      documents.add(new ContentDocument(Id = documentId));
+    }
+    delete as user documents;
     return contentDocumentIds;
   }
 
@@ -482,22 +495,22 @@ public with sharing class FileListController {
   }
 
   @AuraEnabled(cacheable=true)
-  @SuppressWarnings('sfge.ApexFlsViolationRule')
-  public static string getRecordName(Id recordId, String objectAPIName) {
-    try {
-      // Using WITH USER_MODE when building dynamic SOQL
-      SObject record = Database.query(
-        'SELECT Id, Name FROM ' +
-          String.escapeSingleQuotes(objectAPIName) +
-          ' WHERE Id = \'' +
-          String.escapeSingleQuotes(recordId) +
-          '\' WITH USER_MODE '
-      );
-      return (String) record.get('Name');
-    } catch (Exception e) {
-      System.debug(e);
+  public static String getRecordName(Id recordId) {
+    if (recordId == null) {
+      return '';
     }
-    return '';
+    String objectName = recordId.getSObjectType().getDescribe().getName();
+    try {
+      List<SObject> records = Database.queryWithBinds(
+        'SELECT Name FROM ' + objectName + ' WHERE Id = :recordId',
+        new Map<String, Object>{ 'recordId' => recordId },
+        AccessLevel.USER_MODE
+      );
+      return records.isEmpty() ? '' : (String) records[0].get('Name');
+    } catch (QueryException e) {
+      // The parent may have no Name field or the user may lack read access.
+      return '';
+    }
   }
 
   @AuraEnabled

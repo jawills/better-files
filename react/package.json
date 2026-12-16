@@ -12,6 +12,7 @@
     "build:embedding": "tsc --noEmit && vite build --config vite.embedding.config.ts"
   },
   "dependencies": {
+    "@1sync/wisty-themes": "file:src/styles/wisty",
     "@base-ui/react": "^1.9.0",
     "@salesforce/platform-sdk": "^12.11.0",
     "class-variance-authority": "^0.7.1",
@@ -21,6 +22,9 @@
     "react-dom": "^19.3.0",
     "react-dropzone": "^20.1.3",
     "tailwind-merge": "^3.7.0"
+  },
+  "overrides": {
+    "protobufjs": "7.6.6"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

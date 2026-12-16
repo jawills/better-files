@@ -48,7 +48,6 @@ public virtual inherited sharing class QueryObject extends QueryResults {
      */
     public QueryObject(SObjectType sObjectType) {
         this.sObjType = sObjectType;
-        this.cache = QueryCache.get(sObjectType);
         withFields('Id');
     }
 
@@ -649,6 +648,10 @@ public virtual inherited sharing class QueryObject extends QueryResults {
     }
 
     private List<SObject> getQueryResult() {
+        // The access mode is chosen after construction. User queries never use the shared cache.
+        this.cache = databaseService.getAccessLevel() == AccessLevel.SYSTEM_MODE
+            ? QueryCache.get(sObjType)
+            : null;
         List<SObject> result = Runtime.newListOfItemType(sObjType);
         QueryConditions.Condition compiledExpr = compileConditions(whereConditions);
         Boolean doQuery = true;

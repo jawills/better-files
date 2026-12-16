@@ -134,10 +134,7 @@ export default class BetterFilesReactRelatedList extends NavigationMixin(
           safe(async () => {
             const [config, recordName] = await Promise.all([
               getConfig(),
-              getRecordName({
-                recordId: context.recordId,
-                objectAPIName: context.objectApiName
-              })
+              getRecordName({ recordId: context.recordId })
             ]);
             if (
               this.connected &&
