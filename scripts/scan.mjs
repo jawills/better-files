@@ -24,11 +24,12 @@ try {
       name: "source",
       args: [
         "--workspace", root,
-        "--target", "force-app/main/default",
+        "--target", "force-app/main",
         "--target", "react/src",
         "--config-file", "config/code-analyzer-source.yml",
         "--rule-selector", "Recommended",
-        "--rule-selector", "AppExchange"
+        "--rule-selector", "AppExchange",
+        "--rule-selector", "sfge"
       ]
     },
     {

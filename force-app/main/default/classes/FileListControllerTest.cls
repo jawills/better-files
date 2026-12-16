@@ -107,14 +107,57 @@ public with sharing class FileListControllerTest {
   }
 
   @isTest
+  static void rejectNonFileDeletesBeforeDeletingAnyRecords() {
+    Account parent = [SELECT Id FROM Account WHERE Name = 'Test 1Sync File'];
+    Id fileId = [
+      SELECT ContentDocumentId
+      FROM ContentVersion
+      WHERE Title = 'Test'
+    ].ContentDocumentId;
+    Integer beforeDeletes = Limits.getDmlStatements();
+    try {
+      FileListController.deleteFile(parent.Id);
+      Assert.fail('A file delete must reject an Account ID.');
+    } catch (AuraHandledException expected) {
+      Assert.areEqual(beforeDeletes, Limits.getDmlStatements());
+    }
+    try {
+      FileListController.deleteFiles(new List<Id>{ fileId, parent.Id });
+      Assert.fail('A mixed batch must be rejected in full.');
+    } catch (AuraHandledException expected) {
+      Assert.areEqual(beforeDeletes, Limits.getDmlStatements());
+    }
+  }
+
+  @isTest
+  static void deleteMultipleFiles() {
+    List<Id> fileIds = new List<Id>();
+    for (ContentVersion file : [
+      SELECT ContentDocumentId
+      FROM ContentVersion
+    ]) {
+      fileIds.add(file.ContentDocumentId);
+    }
+    Assert.areEqual(2, fileIds.size());
+    Assert.areEqual(fileIds, FileListController.deleteFiles(fileIds));
+    Assert.areEqual(
+      0,
+      [SELECT COUNT() FROM ContentDocument WHERE Id IN :fileIds]
+    );
+  }
+
+  @isTest
   static void testGetRecordName() {
     Account a = [SELECT Id, Name FROM Account WHERE Name = 'Test 1Sync File'];
-    String accountName = FileListController.getRecordName(a.Id, 'Account');
+    String accountName = FileListController.getRecordName(a.Id);
     System.assertEquals(
       a.Name,
       accountName,
       'Could not get the account name correctly.'
     );
+    Assert.areEqual('', FileListController.getRecordName(null));
+    Id versionId = [SELECT Id FROM ContentVersion LIMIT 1].Id;
+    Assert.areEqual('', FileListController.getRecordName(versionId));
   }
 
   @isTest

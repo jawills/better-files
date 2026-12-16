@@ -287,7 +287,7 @@ public inherited sharing class CollectionImpl extends Collection {
     */
     // equals() returns a filtered Collection, not Boolean object equality.
     @SuppressWarnings('PMD.OverrideBothEqualsAndHashcode')
-    private class FieldFilterImpl implements FieldFilter {
+    private class FieldFilterImpl implements Collection.FieldFilter {
         private Collection collection;
         private CollectionConditions.FieldValueConditionFactory filterFactory;
 
@@ -314,7 +314,7 @@ public inherited sharing class CollectionImpl extends Collection {
     /**
     * REDUCERS
     * */
-    private abstract class ArithmeticReducer implements Reducer {
+    private abstract class ArithmeticReducer implements Collection.Reducer {
         public Object reduce(Object accumulator, Object item, Integer index) {
             Decimal fieldValue = (Decimal) item;
             return fieldValue == null ? accumulator : reduce((Decimal) accumulator, fieldValue, index);

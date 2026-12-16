@@ -58,7 +58,7 @@ public with sharing class ContentDocumentLinkQuery extends QueryObject {
   }
 
   public ContentDocumentLinkQuery byFileTypeFilter(String fileTypeFilter) {
-    if (String.isBlank(fileTypeFilter) || fileTypeFilter == 'all') {
+    if (fileTypeFilter == null || fileTypeFilter == 'all') {
       return this;
     }
     // Prefix exact extensions so files named .image or .document remain distinct from categories.

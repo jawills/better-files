@@ -29,10 +29,10 @@
 @SuppressWarnings('PMD.ApexCRUDViolation, PMD.CognitiveComplexity')
 public with sharing class QueryCache {
     public static final String CACHE_PARTITION = 'local.queries';
-    private static Storage
-        STATIC_STORAGE = new StaticStorage(),
-        SESSION_STORAGE,
-        ORG_STORAGE;
+    // Graph Engine can't analyze multiple fields in one declaration.
+    private static Storage STATIC_STORAGE = new StaticStorage();
+    private static Storage SESSION_STORAGE;
+    private static Storage ORG_STORAGE;
 
     private static final Map<SObjectType, QueryCache> cacheRegistry = new Map<SObjectType, QueryCache>();
     private static final Map<SObjectType, Map<String, SObject>> staticMap = new Map<SObjectType, Map<String, SObject>>();

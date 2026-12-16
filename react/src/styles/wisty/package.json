@@ -1,0 +1,8 @@
+{
+  "name": "@1sync/wisty-themes",
+  "version": "0.0.0-f9388e2",
+  "private": true,
+  "description": "Cosmos and Lightning Blue CSS from Wisty UI",
+  "homepage": "https://github.com/wisty-labs/wisty-ui/tree/f9388e24e3219e02fdb58b2ec2ce887269e8a4c4/registry/themes",
+  "license": "SEE LICENSE IN THIRD_PARTY_NOTICES.md"
+}

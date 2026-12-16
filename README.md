@@ -22,8 +22,10 @@ See **[docs/FEATURES.md](docs/FEATURES.md)** for full documentation: configurati
 
 ## Install
 
-- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UQ8LIAW)
-- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UQ8LIAW)
+See the [Better Files 2.4.0 release notes](RELEASE_NOTES_2.4.0.md) for changes and upgrade instructions.
+
+- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000URijIAG)
+- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000URijIAG)
 
 After install:
 
@@ -33,6 +35,7 @@ After install:
 
 ## Dependencies
 
+- [Wisty UI](https://github.com/wisty-labs/wisty-ui/tree/f9388e24e3219e02fdb58b2ec2ce887269e8a4c4/registry/themes) supplies the React themes through the local `@1sync/wisty-themes` package.
 - [Apex Libra](https://apexlibra.org/apex/)
   - [Shared](https://apexlibra.org/apex/runtime)
   - [Collections](https://apexlibra.org/apex/collection)
@@ -48,6 +51,12 @@ components. See [the React implementation and development demo](react/README.md)
 npm install
 npm test
 ```
+
+Run `npm audit` and `npm audit --prefix react` to check both lockfiles.
+The root overrides keep Jest's file matching and coverage dependencies on
+patched versions. The React override resolves both Salesforce SDK telemetry
+dependencies to the same patched `protobufjs` version. Recheck these overrides
+when upgrading Jest or the SDK.
 
 ## Build and package
 
@@ -66,8 +75,9 @@ The main `force-app/` directory includes the UIBundle, CustomApplication, React
 wrappers, upload service, and both permission sets. No temporary packaging
 project is needed. Package creation does not install or promote the version.
 
-`scan` builds the bundle, checks authored Salesforce and React source with
-`Recommended` and `AppExchange`, then runs `uibundle` integrity and RetireJS
+`scan` builds the bundle and checks `force-app/main` (including Apex Libra) and
+React source with `Recommended`, `AppExchange`, and Salesforce Graph Engine
+(`sfge`). It then runs `uibundle` integrity and RetireJS
 dependency checks on the compiled assets. It stages source beside the bundle in
 a temporary directory and removes that copy afterwards. Reports are written to
 `analyzer/`. High/critical findings, engine errors, or skipped integrity checks

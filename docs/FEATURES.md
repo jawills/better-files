@@ -240,10 +240,10 @@ Previewable on the record card and via row actions:
 | `getRelatedListConfig` | Yes | Column flags and filter mode from CMDT |
 | `getTheme` | Yes | React components' theme from CMDT; Cosmos when blank |
 | `searchContentVersions` | Yes | Legacy title search (up to 25 results) |
-| `getRecordName` | Yes | Breadcrumb label for parent record |
+| `getRecordName` | Yes | Breadcrumb label, with object type derived from `recordId` |
 | `uploadFile` | No | Base64 upload + link to record |
 | `deleteFile` | No | Delete single ContentDocument |
-| `deleteFiles` | No | Bulk delete ContentDocuments |
+| `deleteFiles` | No | Delete files in user mode. Reject the entire batch if any ID isn't a ContentDocument |
 
 `fileTypeFilter` accepts `all`, `image`, `document`, or `extension:<lowercase extension>`. `extension:` selects files without an extension.
 

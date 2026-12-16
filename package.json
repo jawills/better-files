@@ -21,20 +21,17 @@
   },
   "author": "jawills",
   "devDependencies": {
-    "@salesforce/sfdx-lwc-jest": "^5.1.0",
+    "@salesforce/sfdx-lwc-jest": "^8.0.2",
     "prettier": "3.4.1",
     "prettier-plugin-apex": "2.2.2",
     "typescript": "^5.7.3"
   },
   "dependencies": {
-    "@salesforce/lightning-types": "^0.3.0"
+    "@salesforce/lightning-types": "^0.11.0"
   },
   "overrides": {
-    "@lwc/engine-dom": "6.7.2",
-    "@lwc/template-compiler": "6.7.2",
-    "@lwc/compiler": "6.7.2",
-    "@lwc/engine-core": "6.7.2",
-    "@lwc/synthetic-shadow": "6.7.2",
-    "@lwc/wire-service": "6.7.2"
+    "glob": "14.0.9",
+    "test-exclude": "7.0.2",
+    "minimatch@10": "11.0.13"
   }
 }

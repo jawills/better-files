@@ -8,6 +8,9 @@ ignores:
     - "react/src/demo/**"
     - "react/src/test-setup.ts"
 engines:
+  # Allow Graph Engine to follow the related-file and email queries through Libra.
+  sfge:
+    java_thread_timeout: 180000
   # ESLint scans modern JS/TS. PMD's Rhino parser crashes on optional catch bindings.
   pmd:
     file_extensions:

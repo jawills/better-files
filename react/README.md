@@ -79,9 +79,11 @@ accepts `?theme=better-files`. In Salesforce, admins choose it with **Theme** on
 **Setup → Custom Metadata Types → File Related List Config → Default**; a blank
 value uses Cosmos.
 
-`src/styles/wisty/` holds Wisty UI's theme files, copied unmodified from
-`registry/themes/` at wisty-labs/wisty-ui@f9388e2; update them by copying newer
-files, not by editing. Wisty UI's code is MIT (`LICENSE.md`), but the theme values
+`@1sync/wisty-themes` is a local npm dependency in `src/styles/wisty/`. It contains
+unmodified CSS from [Wisty UI at f9388e2](https://github.com/wisty-labs/wisty-ui/tree/f9388e24e3219e02fdb58b2ec2ce887269e8a4c4/registry/themes).
+To upgrade, copy both stylesheets and notices, update the local package version
+and homepage to the new commit, then refresh the React lockfile.
+Wisty UI's code is MIT (`LICENSE.md`), but the theme values
 are Salesforce's, under the Terms of Use in `THIRD_PARTY_NOTICES.md`.
 `components.json` registers the `@wisty` shadcn registry. Its components use
 shadcn's token meanings, which differ here for `muted`, `primary`, and `heading`,
