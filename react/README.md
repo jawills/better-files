@@ -208,7 +208,8 @@ already submitted publish request may finish against its original record. Failed
 Related-list select-all applies to loaded rows. Search, sorting, and filter changes
 clear selection. Failed pagination preserves the current rows and retries the same
 page. Both single and bulk deletion require confirmation and explain that deletion
-affects every record sharing that Salesforce file.
+affects every record sharing that Salesforce file. The React and Lightning
+related lists share the same [Delete Behavior setting](../docs/FEATURES.md#delete-behavior).
 
 ## Verification and remaining limits
 

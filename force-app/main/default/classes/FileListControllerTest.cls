@@ -71,6 +71,7 @@ public with sharing class FileListControllerTest {
     );
     System.assertEquals(2, fileRows.size(), 'Incorrect file count recieved');
     for (FileListController.FileRow row : fileRows) {
+      Assert.isTrue(row.isOwner, 'The uploader owns the test file.');
       System.assertEquals(acc.Id, row.linkedEntityId);
       System.assertNotEquals(null, row.version);
       System.assertEquals(
@@ -88,6 +89,7 @@ public with sharing class FileListControllerTest {
 
   @isTest
   static void testDeleteFile() {
+    FileListController.deleteBehavior = 'Standard';
     Account acc = [SELECT Id FROM Account WHERE Name = 'Test 1Sync File'];
     List<FileListController.FileRow> fileRows = FileListController.getFiles(
       acc.Id,
@@ -104,6 +106,141 @@ public with sharing class FileListControllerTest {
 
     fileRows = FileListController.getFiles(acc.Id, 25, 0, false, null, null);
     System.assertEquals(0, fileRows.size(), 'File not deleted correctly');
+  }
+
+  private static User createViewer() {
+    User viewer = new User(
+      ProfileId = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1].Id,
+      Username = 'viewer-' + Crypto.getRandomLong() + '@example.invalid',
+      Email = 'viewer@example.invalid',
+      LastName = 'File Viewer',
+      Alias = 'viewer',
+      TimeZoneSidKey = 'America/Los_Angeles',
+      LocaleSidKey = 'en_US',
+      EmailEncodingKey = 'UTF-8',
+      LanguageLocaleKey = 'en_US'
+    );
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      insert viewer;
+    }
+    return viewer;
+  }
+
+  @isTest
+  static void viewerCannotDeleteSharedFileAloneOrWithOwnFile() {
+    FileListController.deleteBehavior = 'Standard';
+    User viewer = createViewer();
+    Id sharedId = [SELECT Id FROM ContentDocument WHERE Title = 'Test'].Id;
+    insert new ContentDocumentLink(
+      ContentDocumentId = sharedId,
+      LinkedEntityId = viewer.Id,
+      ShareType = 'V'
+    );
+
+    System.runAs(viewer) {
+      Assert.areEqual(
+        1,
+        [SELECT COUNT() FROM ContentDocument WHERE Id = :sharedId WITH USER_MODE],
+        'The viewer must be able to read the shared file.'
+      );
+      ContentVersion upload = new ContentVersion(
+        Title = 'My file',
+        PathOnClient = 'mine.txt',
+        VersionData = Blob.valueOf('My data')
+      );
+      insert as user upload;
+      Id ownId = [
+        SELECT ContentDocumentId
+        FROM ContentVersion
+        WHERE Id = :upload.Id
+      ].ContentDocumentId;
+      List<Id> fileIds = new List<Id>{ ownId, sharedId };
+
+      try {
+        FileListController.deleteFile(sharedId);
+        Assert.fail('A viewer cannot delete another user\'s file.');
+      } catch (DmlException e) {
+        Assert.areEqual(
+          StatusCode.INSUFFICIENT_ACCESS_OR_READONLY,
+          e.getDmlType(0)
+        );
+      }
+      try {
+        FileListController.deleteFiles(fileIds);
+        Assert.fail('A shared file must block the entire delete.');
+      } catch (DmlException e) {
+        Assert.areEqual(
+          StatusCode.INSUFFICIENT_ACCESS_OR_READONLY,
+          e.getDmlType(0)
+        );
+        Assert.areEqual(sharedId, e.getDmlId(0));
+      }
+      Assert.areEqual(
+        2,
+        [SELECT COUNT() FROM ContentDocument WHERE Id IN :fileIds WITH USER_MODE],
+        'Neither file should be deleted.'
+      );
+
+      FileListController.deleteFile(ownId);
+      Assert.areEqual(
+        0,
+        [SELECT COUNT() FROM ContentDocument WHERE Id = :ownId WITH USER_MODE],
+        'The viewer must still be able to delete their own file.'
+      );
+    }
+  }
+
+  @isTest
+  static void ownerOnlyRejectsMixedSelectionEvenForAnAdmin() {
+    FileListController.deleteBehavior = 'OwnerOnly';
+    Id ownId = [SELECT Id FROM ContentDocument WHERE Title = 'Test'].Id;
+    Id otherId;
+    Id adminId = UserInfo.getUserId();
+    System.runAs(createViewer()) {
+      ContentVersion upload = new ContentVersion(
+        Title = 'Shared',
+        PathOnClient = 'shared.txt',
+        VersionData = Blob.valueOf('Shared data')
+      );
+      insert upload;
+      otherId = [
+        SELECT ContentDocumentId FROM ContentVersion WHERE Id = :upload.Id
+      ].ContentDocumentId;
+      insert new ContentDocumentLink(
+        ContentDocumentId = otherId,
+        LinkedEntityId = adminId,
+        ShareType = 'V'
+      );
+    }
+    List<Id> ids = new List<Id>{ ownId, otherId };
+    try {
+      FileListController.deleteFiles(ids);
+      Assert.fail('Owner Only must reject the entire selection.');
+    } catch (AuraHandledException expected) {
+      Assert.areEqual(2, [SELECT COUNT() FROM ContentDocument WHERE Id IN :ids]);
+    }
+    Assert.areEqual(ownId, FileListController.deleteFile(ownId));
+    FileListController.deleteBehavior = 'Standard';
+    Assert.areEqual(otherId, FileListController.deleteFile(otherId));
+  }
+
+  @isTest
+  static void disabledBlocksOwnerDeletes() {
+    FileListController.deleteBehavior = 'Disabled';
+    Assert.areEqual(
+      'Disabled',
+      FileListController.getRelatedListConfig().deleteBehavior
+    );
+    Id ownId = [SELECT Id FROM ContentDocument WHERE Title = 'Test'].Id;
+    try {
+      FileListController.deleteFile(ownId);
+      Assert.fail('Disabled must block deletion even for the owner.');
+    } catch (AuraHandledException expected) {
+      Assert.areEqual(
+        1,
+        [SELECT COUNT() FROM ContentDocument WHERE Id = :ownId]
+      );
+    }
   }
 
   @isTest
@@ -131,6 +268,7 @@ public with sharing class FileListControllerTest {
 
   @isTest
   static void deleteMultipleFiles() {
+    FileListController.deleteBehavior = 'OwnerOnly';
     List<Id> fileIds = new List<Id>();
     for (ContentVersion file : [
       SELECT ContentDocumentId
@@ -960,6 +1098,12 @@ public with sharing class FileListControllerTest {
   @isTest
   static void testRelatedListConfigDefaults() {
     FileListController.RelatedListConfig config = FileListController.getRelatedListConfig();
+    File_Related_List_Config__mdt settings = File_Related_List_Config__mdt.getInstance('Default');
+    Assert.areEqual(
+      settings?.Delete_Behavior__c ?? 'Standard',
+      config.deleteBehavior,
+      'The list must use the configured delete behavior.'
+    );
     System.assertEquals(true, config.showOwner, 'Owner column on by default');
     System.assertEquals(
       true,

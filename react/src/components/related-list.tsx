@@ -167,6 +167,10 @@ export function RelatedList(props: RelatedListProps) {
   }, []);
   const chosen = files.filter((file) => selected.has(file.documentId));
   const config = info?.config ?? defaultRelatedConfig;
+  const showDelete = info && !infoError && config.deleteBehavior !== "Disabled";
+  const canDelete = (file: RelatedFile) =>
+    config.deleteBehavior === "Standard" ||
+    (config.deleteBehavior === "OwnerOnly" && file.isOwner);
   function sort(field: SortField) {
     setSelected(new Set());
     setQuery((q) => ({
@@ -332,7 +336,14 @@ export function RelatedList(props: RelatedListProps) {
                 <Button onClick={() => actions.download(chosen)}>
                   Download
                 </Button>
-                <Button onClick={() => confirmDelete(chosen)}>Delete</Button>
+                {showDelete && (
+                  <Button
+                    disabled={!chosen.every(canDelete)}
+                    onClick={() => confirmDelete(chosen)}
+                  >
+                    Delete
+                  </Button>
+                )}
               </>
             )}
           </div>
@@ -480,11 +491,15 @@ export function RelatedList(props: RelatedListProps) {
                           >
                             Download
                           </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => confirmDelete([file])}
-                          >
-                            Delete
-                          </DropdownMenuItem>
+                          {showDelete && (
+                            <DropdownMenuItem
+                              disabled={!canDelete(file)}
+                              className="bf:data-disabled:cursor-default bf:data-disabled:opacity-50"
+                              onClick={() => confirmDelete([file])}
+                            >
+                              Delete
+                            </DropdownMenuItem>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </td>

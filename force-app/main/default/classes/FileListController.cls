@@ -12,6 +12,8 @@ public with sharing class FileListController {
 
   public class FileRow {
     @AuraEnabled
+    public Boolean isOwner { get; set; }
+    @AuraEnabled
     public ContentVersion version { get; set; }
     @AuraEnabled
     public Id linkedEntityId { get; set; }
@@ -30,9 +32,26 @@ public with sharing class FileListController {
     public Boolean showFileSize { get; set; }
     @AuraEnabled
     public String filterMode { get; set; }
+    @AuraEnabled
+    public String deleteBehavior { get; set; }
   }
 
   private static final String RELATED_LIST_CONFIG_DEVELOPER_NAME = 'Default';
+
+  @TestVisible
+  private static String deleteBehavior {
+    get {
+      if (deleteBehavior == null) {
+        File_Related_List_Config__mdt config = File_Related_List_Config__mdt.getInstance(
+          RELATED_LIST_CONFIG_DEVELOPER_NAME
+        );
+        String mode = config?.Delete_Behavior__c;
+        deleteBehavior = String.isBlank(mode) ? 'Standard' : mode;
+      }
+      return deleteBehavior;
+    }
+    set;
+  }
 
   /** Resolve the installed app in this org without a subscriber-maintained URL. */
   @AuraEnabled(cacheable=true)
@@ -55,6 +74,7 @@ public with sharing class FileListController {
     config.showLastModifiedBy = true;
     config.showFileSize = true;
     config.filterMode = 'Basic';
+    config.deleteBehavior = deleteBehavior;
 
     List<File_Related_List_Config__mdt> rows = [
       SELECT
@@ -239,6 +259,7 @@ public with sharing class FileListController {
     ContentDocumentLink cdl
   ) {
     FileRow row = new FileRow();
+    row.isOwner = version.ContentDocument.OwnerId == UserInfo.getUserId();
     row.version = version;
     row.linkedEntityId = cdl.LinkedEntityId;
     row.linkedEntityType = resolveLinkedEntityType(cdl);
@@ -471,6 +492,21 @@ public with sharing class FileListController {
         throw new AuraHandledException('Only files can be deleted.');
       }
       documents.add(new ContentDocument(Id = documentId));
+    }
+    if (deleteBehavior == 'OwnerOnly') {
+      // Lock the files so ownership cannot change between the check and delete.
+      List<ContentDocument> owned = [
+        SELECT Id
+        FROM ContentDocument
+        WHERE Id IN :contentDocumentIds AND OwnerId = :UserInfo.getUserId()
+        WITH USER_MODE
+        FOR UPDATE
+      ];
+      if (owned.size() != documents.size()) {
+        throw new AuraHandledException('You can only delete files you own.');
+      }
+    } else if (deleteBehavior != 'Standard') {
+      throw new AuraHandledException('Deletion is disabled in Better Files.');
     }
     delete as user documents;
     return contentDocumentIds;

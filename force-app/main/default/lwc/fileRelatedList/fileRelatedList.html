@@ -69,7 +69,9 @@
               onclick={downloadSelectedRecords}
             ></lightning-button>
             <lightning-button
+              lwc:if={showDelete}
               label="Delete"
+              disabled={bulkDeleteDisabled}
               variant="destructive"
               onclick={deleteSelectedRecords}
             ></lightning-button>

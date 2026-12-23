@@ -9,7 +9,7 @@ Better Files by 1Sync adds a compact file card, native previews, and email attac
 
 - **Record-page file card** — thumbnail grid, file count, drag-and-drop upload
 - **View All related list** — data table with Owner, dates, size, preview, download, delete
-- **Bulk download & delete** on View All
+- **Bulk download & delete** on View All, with optional owner-only deletion or deletion disabled
 - **Search by file name** (View All)
 - **File type filter** — Basic categories or Advanced record-specific extensions, configured in custom metadata (View All)
 - **Email message attachments** — optionally include files from related emails
@@ -22,16 +22,16 @@ See **[docs/FEATURES.md](docs/FEATURES.md)** for full documentation: configurati
 
 ## Install
 
-See the [Better Files 2.5.0 release notes](RELEASE_NOTES_2.5.0.md) for changes and upgrade instructions.
+See the [Better Files 2.6.0 release notes](RELEASE_NOTES_2.6.0.md) for changes and upgrade instructions.
 
-- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000URsPIAW)
-- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000URsPIAW)
+- [Production](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UUjpIAG)
+- [Sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tQl000000UUjpIAG)
 
 After install:
 
 1. Assign the **Better Files** permission set.
 2. Add the **Better Files** component to record pages in App Builder.
-3. (Optional) Configure View All columns and the React components' theme under **Setup → Custom Metadata Types → File Related List Config**.
+3. (Optional) Configure [Delete Behavior](docs/FEATURES.md#delete-behavior), View All columns, filters, and the React theme under **Setup → Custom Metadata Types → File Related List Config → Manage Records → Default**.
 
 ## Dependencies
 

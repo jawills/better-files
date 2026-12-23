@@ -13,10 +13,9 @@ import LightningConfirm from "lightning/confirm";
 import fileRelatedListSkeleton from "./fileRelatedListSkeleton.html";
 import fileRelatedList from "./fileRelatedList.html";
 
-const ACTIONS = [
+const FILE_ACTIONS = [
   { label: "Preview", name: "Preview" },
-  { label: "Download", name: "Download" },
-  { label: "Delete", name: "Delete" }
+  { label: "Download", name: "Download" }
 ];
 
 const DELAY = 350;
@@ -37,6 +36,7 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
   @track searchTerm = "";
   @track fileTypeFilter = "all";
   filterMode = "Basic";
+  deleteBehavior = "Disabled";
   availableFileExtensions = null;
   @track relatedRecordName;
   @track relatedRecordUrl;
@@ -138,12 +138,14 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
   @wire(getRelatedListConfig)
   wiredRelatedListConfig(result) {
     if (result.data) {
+      this.deleteBehavior = result.data.deleteBehavior ?? "Standard";
       this.showOwner = result.data.showOwner !== false;
       this.showLastModifiedDate = result.data.showLastModifiedDate !== false;
       this.showLastModifiedBy = result.data.showLastModifiedBy !== false;
       this.showFileSize = result.data.showFileSize !== false;
       this.buildColumns();
     } else if (result.error) {
+      this.deleteBehavior = "Disabled";
       console.error("Error loading related list config:", result.error);
       this.buildColumns();
     }
@@ -156,6 +158,21 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
         void this.refreshFileData();
       }
     }
+  }
+
+  get showDelete() {
+    return this.deleteBehavior !== "Disabled";
+  }
+
+  canDelete(row) {
+    return (
+      this.deleteBehavior === "Standard" ||
+      (this.deleteBehavior === "OwnerOnly" && row.isOwner)
+    );
+  }
+
+  get bulkDeleteDisabled() {
+    return !this.selectedRecords?.every((row) => this.canDelete(row));
   }
 
   get fileTypeOptions() {
@@ -274,7 +291,19 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
     }
     cols.push({
       type: "action",
-      typeAttributes: { rowActions: ACTIONS }
+      typeAttributes: {
+        rowActions: (row, done) => {
+          const actions = [...FILE_ACTIONS];
+          if (this.showDelete) {
+            actions.push({
+              label: "Delete",
+              name: "Delete",
+              disabled: !this.canDelete(row)
+            });
+          }
+          done(actions);
+        }
+      }
     });
     this.columns = cols;
   }
@@ -554,6 +583,7 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
   }
 
   async deleteSelectedRecords() {
+    if (this.bulkDeleteDisabled) return;
     this.isLoading = true;
     const records = this.selectedRecords;
     const result = await LightningConfirm.open({
@@ -617,6 +647,7 @@ export default class FileRelatedList extends NavigationMixin(LightningElement) {
   }
 
   deleteCurrentRecord(row) {
+    if (!this.canDelete(row)) return;
     this.isLoading = true;
     deleteFile({ contentDocumentId: row.ContentDocumentId })
       .then(() => {

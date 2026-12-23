@@ -190,6 +190,7 @@ export function mapFile(fileOrRow) {
     LastModifiedBy: contentDocument.LastModifiedBy?.Name || "",
     LastModifiedByLink: lastModifiedById ? `/${lastModifiedById}` : null,
     Owner: contentDocument.Owner?.Name || "",
+    isOwner: fileOrRow?.isOwner === true,
     OwnerLink: ownerId ? `/${ownerId}` : null,
     hasPreview: hasPreview(contentDocument.FileExtension),
     downloadUrl: contentDocumentId
