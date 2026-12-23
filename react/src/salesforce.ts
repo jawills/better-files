@@ -2,6 +2,7 @@ import type { FileRecord } from "./model";
 
 /** Fields returned by the existing FileListController.FileRow DTO. */
 export type SalesforceFileRow = {
+  isOwner: boolean;
   version: {
     Id: string;
     ContentDocumentId: string;
@@ -57,6 +58,7 @@ export function fromSalesforceRelatedFile(row: SalesforceFileRow) {
   const doc = row.version.ContentDocument;
   return {
     ...fromSalesforceFile(row),
+    isOwner: row.isOwner,
     owner: { id: doc.OwnerId, name: doc.Owner?.Name ?? "" },
     modifiedBy: {
       id: doc.LastModifiedById,

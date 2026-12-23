@@ -18,6 +18,7 @@ import {
 } from "./related-list";
 afterEach(cleanup);
 const file = (id: string): RelatedFile => ({
+  isOwner: true,
   documentId: id,
   versionId: `v${id}`,
   title: `File ${id}`,
@@ -77,6 +78,43 @@ describe("related list", () => {
     expect(load.mock.calls.map(([query]) => query.page)).toEqual([0, 1, 1]);
     expect(screen.getAllByRole("button", { name: "File 1" })).toHaveLength(1);
   });
+  it.each(["OwnerOnly", "Disabled"] as const)(
+    "applies %s to row and bulk deletion while keeping downloads available",
+    async (deleteBehavior) => {
+      const files = [file("1"), { ...file("2"), isOwner: false }];
+      const { user, actions } = setup({
+        info: async () => ({
+          config: { ...defaultRelatedConfig, deleteBehavior, showOwner: false },
+          recordName: "Acme",
+          extensions: []
+        }),
+        load: async () => ({ files, total: files.length })
+      });
+      await user.click(
+        await screen.findByRole("checkbox", { name: "Select File 1" })
+      );
+      const bulkDelete = () => screen.queryByRole("button", { name: "Delete" });
+      if (deleteBehavior === "Disabled") expect(bulkDelete()).toBeNull();
+      else expect(bulkDelete()).toBeEnabled();
+      await user.click(screen.getByRole("checkbox", { name: "Select File 2" }));
+      if (deleteBehavior === "Disabled") expect(bulkDelete()).toBeNull();
+      else expect(bulkDelete()).toBeDisabled();
+      await user.click(screen.getByRole("button", { name: "Download" }));
+      expect(actions.download).toHaveBeenCalledWith(files);
+
+      await user.click(
+        screen.getByRole("button", { name: "Actions for File 2" })
+      );
+      const menu = within(await screen.findByRole("menu"));
+      expect(
+        menu.getByRole("menuitem", { name: "Download" })
+      ).toBeInTheDocument();
+      const remove = menu.queryByRole("menuitem", { name: "Delete" });
+      if (deleteBehavior === "Disabled") expect(remove).toBeNull();
+      else expect(remove).toHaveAttribute("aria-disabled", "true");
+    }
+  );
+
   it("confirms bulk deletion, preserves selection on failure, and refreshes after success", async () => {
     const remove = vi
       .fn()

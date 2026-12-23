@@ -3,6 +3,10 @@
     <label>Default</label>
     <protected>false</protected>
     <values>
+        <field>Delete_Behavior__c</field>
+        <value xsi:type="xsd:string">Standard</value>
+    </values>
+    <values>
         <field>Filter_Mode__c</field>
         <value xsi:type="xsd:string">Basic</value>
     </values>

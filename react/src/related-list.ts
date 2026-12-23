@@ -5,6 +5,7 @@ import type {
   RecordContext
 } from "./model";
 export type RelatedFile = FileRecord & {
+  isOwner: boolean;
   owner: { id?: string; name: string };
   modifiedBy: { id?: string; name: string };
 };
@@ -23,6 +24,7 @@ export type RelatedQuery = {
 };
 export const relatedPageSize = 25;
 export const defaultRelatedConfig = {
+  deleteBehavior: "Standard" as "Standard" | "OwnerOnly" | "Disabled",
   showOwner: true,
   showLastModifiedDate: true,
   showLastModifiedBy: true,

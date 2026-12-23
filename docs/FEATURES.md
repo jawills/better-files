@@ -80,14 +80,14 @@ to the same file occupy one slot, including files linked through emails.
 
 - **Preview** — Salesforce native file preview page.
 - **Download** — Content Document download URL.
-- **Delete** — single-file delete with confirmation via Apex (user must have delete access).
+- **Delete** removes the file from all records where it is shared, subject to [Delete Behavior](#delete-behavior) and Salesforce permissions.
 
 ### Bulk actions
 
 When one or more rows are selected:
 
 - **Download** — multi-version download via Salesforce file servlet.
-- **Delete** — bulk delete with confirmation dialog.
+- **Delete** asks for confirmation and applies the same rules to every selected file.
 
 ### Search
 
@@ -180,12 +180,13 @@ Existing Lightning pages that saved these values will continue to deploy; values
 
 ### View All — Custom Metadata
 
-Because `fileRelatedList` is URL-addressable, it cannot expose App Builder design attributes. Column visibility, filter mode, and the React components' theme are controlled org-wide via:
+Configure both View All lists for the whole org under
 
 **Setup → Custom Metadata Types → File Related List Config → Manage Records → Default**
 
 | Field | Default | Controls |
 |-------|---------|----------|
+| `Delete_Behavior__c` | `Standard` | [Delete Behavior](#delete-behavior) for individual and bulk actions |
 | `Filter_Mode__c` | `Basic` | Basic categories or Advanced record-specific extensions |
 | `Show_Owner__c` | `true` | Owner column |
 | `Show_Last_Modified_Date__c` | `true` | Last Modified Date column |
@@ -194,6 +195,20 @@ Because `fileRelatedList` is URL-addressable, it cannot expose App Builder desig
 | `Theme__c` | `cosmos` | The React card and View All share one theme. Choose Cosmos, Cosmos Dark, Lightning Blue, or Better Files. Blank uses Cosmos |
 
 The Title and Actions columns are always shown.
+
+### Delete Behavior
+
+| Setting | Effect in Better Files |
+|---------|------------------------|
+| **Standard** | Salesforce checks permissions when the user submits a delete. This is the default for new installs and upgrades, including a blank setting. |
+| **Owner Only** | Delete is disabled for files the user doesn't own. Bulk Delete is disabled if any selected file belongs to someone else. This also applies to administrators. |
+| **Disabled** | Both Delete actions are hidden. Better Files rejects all delete requests, including requests from the owner. |
+
+Owner Only uses the current Salesforce file owner (`ContentDocument.OwnerId`), which can differ from the original uploader. Hiding the Owner column has no effect on this check.
+
+All three modes preserve preview and download access. Apex checks the setting on every delete request. If any selected file fails a check, the whole request fails and all files remain intact.
+
+This setting applies only to Better Files. Salesforce's own Files page, file preview, and other integrations continue to use their existing permissions.
 
 ---
 
@@ -223,7 +238,7 @@ Previewable on the record card and via row actions:
 
 - Apex runs `with sharing`.
 - Queries use Libra `asUser()` for CRUD/FLS enforcement.
-- Deletes and uploads use `DatabaseService().asUser()`.
+- Deletes use `delete as user` after enforcing Delete Behavior. Uploads use `DatabaseService().asUser()`.
 - Assign the **Better Files** permission set to grant access to `FileListController`.
 
 ---
@@ -237,7 +252,7 @@ Previewable on the record card and via row actions:
 | `getRelatedListFiles` | No | Sorted, paginated unique files for View All; optional title search |
 | `getRelatedListFileCount` | No | Unique count matching View All filters and search |
 | `getRelatedListFileExtensions` | No | Unique eligible extensions for the whole record, independent of search and pagination |
-| `getRelatedListConfig` | Yes | Column flags and filter mode from CMDT |
+| `getRelatedListConfig` | Yes | Column flags, filter mode, and delete behavior from custom metadata |
 | `getTheme` | Yes | React components' theme from CMDT; Cosmos when blank |
 | `searchContentVersions` | Yes | Legacy title search (up to 25 results) |
 | `getRecordName` | Yes | Breadcrumb label, with object type derived from `recordId` |

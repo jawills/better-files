@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { fromSalesforceFile, type SalesforceFileRow } from "./salesforce";
 
 const row: SalesforceFileRow = {
+  isOwner: false,
   version: {
     Id: "068-version",
     ContentDocumentId: "069-document",

@@ -9,7 +9,7 @@ Better Files by 1Sync adds a compact file card, native previews, and email attac
 
 - **Record-page file card** — thumbnail grid, file count, drag-and-drop upload
 - **View All related list** — data table with Owner, dates, size, preview, download, delete
-- **Bulk download & delete** on View All
+- **Bulk download & delete** on View All, with optional owner-only deletion or deletion disabled
 - **Search by file name** (View All)
 - **File type filter** — Basic categories or Advanced record-specific extensions, configured in custom metadata (View All)
 - **Email message attachments** — optionally include files from related emails
@@ -31,7 +31,7 @@ After install:
 
 1. Assign the **Better Files** permission set.
 2. Add the **Better Files** component to record pages in App Builder.
-3. (Optional) Configure View All columns and the React components' theme under **Setup → Custom Metadata Types → File Related List Config**.
+3. (Optional) Configure [Delete Behavior](docs/FEATURES.md#delete-behavior), View All columns, filters, and the React theme under **Setup → Custom Metadata Types → File Related List Config → Manage Records → Default**.
 
 ## Dependencies
 

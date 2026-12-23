@@ -720,6 +720,67 @@ describe("c-file-related-list", () => {
     expect(getRelatedListFileExtensions).toHaveBeenCalledTimes(2);
   });
 
+  it("limits row and bulk deletion without restricting downloads", async () => {
+    const element = createComponent();
+    await loadRelatedList(element, [
+      { ...mockFile, isOwner: true },
+      {
+        ...mockFile,
+        isOwner: false,
+        version: {
+          ...mockFile.version,
+          ContentDocument: {
+            ...mockFile.version.ContentDocument,
+            Id: "069other"
+          }
+        }
+      }
+    ]);
+    const table = element.shadowRoot.querySelector("c-file-data-table");
+    const [owned, shared] = table.data;
+    const actionsFor = (row) => {
+      const done = jest.fn();
+      table.columns
+        .find((col) => col.type === "action")
+        .typeAttributes.rowActions(row, done);
+      return done.mock.calls[0][0];
+    };
+    const button = (label) =>
+      [...element.shadowRoot.querySelectorAll("lightning-button")].find(
+        (item) => item.label === label
+      );
+    const select = async (selectedRows) => {
+      table.dispatchEvent(
+        new CustomEvent("rowselection", { detail: { selectedRows } })
+      );
+      await flushPromises();
+    };
+    getRelatedListConfig.emit({
+      deleteBehavior: "OwnerOnly",
+      showOwner: false
+    });
+    await select([owned]);
+    expect(button("Delete").disabled).toBe(false);
+    expect(actionsFor(owned).find((a) => a.name === "Delete").disabled).toBe(
+      false
+    );
+    expect(actionsFor(shared).find((a) => a.name === "Delete").disabled).toBe(
+      true
+    );
+    await select([owned, shared]);
+    expect(button("Delete").disabled).toBe(true);
+    expect(button("Download").disabled).toBeFalsy();
+
+    getRelatedListConfig.emit({ deleteBehavior: "Disabled" });
+    await flushPromises();
+    expect(button("Delete")).toBeUndefined();
+    expect(button("Download")).toBeDefined();
+    expect(actionsFor(owned).map((a) => a.name)).toEqual([
+      "Preview",
+      "Download"
+    ]);
+  });
+
   it.each(["single", "bulk"])(
     "resets to All files after %s deletion removes the selected type",
     async (action) => {

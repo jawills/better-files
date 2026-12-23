@@ -20,6 +20,7 @@ export function RelatedDemo({ theme }: { theme: FileTheme }) {
       versionId: `v${i}`,
       title: `${fixtureFiles[i % fixtureFiles.length].title}${i >= fixtureFiles.length ? ` (${i + 1})` : ""}`,
       owner: { name: "Justin Wills" },
+      isOwner: true,
       modifiedBy: { name: i % 2 ? "Sarah Chen" : "Justin Wills" }
     }));
     return {
@@ -80,6 +81,7 @@ export function RelatedDemo({ theme }: { theme: FileTheme }) {
             modifiedAt: new Date().toISOString(),
             source: "record",
             owner: { name: "Justin Wills" },
+            isOwner: true,
             modifiedBy: { name: "Justin Wills" }
           },
           ...files
