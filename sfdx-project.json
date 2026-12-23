@@ -1,13 +1,13 @@
 {
   "packageDirectories": [
     {
-      "versionName": "v2.5.0",
-      "versionNumber": "2.5.0.NEXT",
-      "ancestorVersion": "2.4.0.1",
+      "versionName": "v2.6.0",
+      "versionNumber": "2.6.0.NEXT",
+      "ancestorVersion": "2.5.0.1",
       "path": "force-app",
       "default": true,
       "package": "Better Files By 1Sync",
-      "versionDescription": "Adds Cosmos Dark as an optional theme for the Better Files React card and View All list. Cosmos remains the default."
+      "versionDescription": "Adds Delete Behavior to both Better Files related lists. Admins can restrict deletion to file owners or disable it while keeping bulk downloads available."
     }
   ],
   "name": "1sync-file",
@@ -51,6 +51,7 @@
     "Better Files By 1Sync@2.2.0-1": "04tQl000000U261IAC",
     "Better Files By 1Sync@2.3.0-1": "04tQl000000UQ8LIAW",
     "Better Files By 1Sync@2.4.0-1": "04tQl000000URijIAG",
-    "Better Files By 1Sync@2.5.0-1": "04tQl000000URsPIAW"
+    "Better Files By 1Sync@2.5.0-1": "04tQl000000URsPIAW",
+    "Better Files By 1Sync@2.6.0-1": "04tQl000000UUjpIAG"
   }
 }
